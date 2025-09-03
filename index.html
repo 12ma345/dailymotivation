@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Motivation</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #fceabb, #f8b500);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      max-width: 600px;
+      width: 90%;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    #quote {
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #222;
+      min-height: 100px;
+      margin-bottom: 20px;
+    }
+
+    #author {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background: #f8b500;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #e89c00;
+    }
+
+    .icon {
+      font-size: 1.2rem;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💡 Daily Motivation</h1>
+    <div id="quote">Loading...</div>
+    <div id="author"></div>
+    <button onclick="getNextQuote()">
+      <span class="icon">🔁</span> Get More Quotes
+    </button>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { text: "Don’t wait. The time will never be just right.", author: "Napoleon Hill" },
+      { text: "Your limitation—it’s only your imagination.", author: "Unknown" },
+      { text: "Push yourself, because no one else is going to do it for you.", author: "Unknown" },
+      { text: "Sometimes later becomes never. Do it now.", author: "Unknown" },
+      { text: "Great things never come from comfort zones.", author: "Unknown" },
+      { text: "Dream it. Wish it. Do it.", author: "Unknown" },
+      { text: "Success doesn’t just find you. You have to go out and get it.", author: "Unknown" },
+      { text: "The harder you work for something, the greater you’ll feel when you achieve it.", author: "Unknown" },
+      { text: "Don’t stop when you’re tired. Stop when you’re done.", author: "Marilyn Monroe" },
+      { text: "Wake up with determination. Go to bed with satisfaction.", author: "Unknown" },
+      { text: "Do something today that your future self will thank you for.", author: "Unknown" },
+      { text: "Little things make big days.", author: "Unknown" },
+      { text: "It’s going to be hard, but hard does not mean impossible.", author: "Unknown" },
+      { text: "Don’t wait for opportunity. Create it.", author: "Unknown" },
+      { text: "Sometimes we’re tested not to show our weaknesses, but to discover our strengths.", author: "Unknown" },
+      { text: "The key to success is to focus on goals, not obstacles.", author: "Unknown" },
+      { text: "Dream bigger. Do bigger.", author: "Unknown" },
+      { text: "Success is what comes after you stop making excuses.", author: "Luis Galarza" },
+      { text: "Stay positive. Work hard. Make it happen.", author: "Unknown" },
+      { text: "Don’t be afraid to give up the good to go for the great.", author: "John D. Rockefeller" },
+      { text: "I find that the harder I work, the more luck I seem to have.", author: "Thomas Jefferson" },
+      { text: "Opportunities don't happen. You create them.", author: "Chris Grosser" },
+      { text: "Success usually comes to those who are too busy to be looking for it.", author: "Henry David Thoreau" },
+      { text: "Success is not in what you have, but who you are.", author: "Bo Bennett" },
+      { text: "Action is the foundational key to all success.", author: "Pablo Picasso" },
+      { text: "The only place where success comes before work is in the dictionary.", author: "Vidal Sassoon" },
+      { text: "Don’t be pushed around by the fears in your mind. Be led by the dreams in your heart.", author: "Roy T. Bennett" },
+      { text: "Success doesn’t come from what you do occasionally, it comes from what you do consistently.", author: "Marie Forleo" },
+      { text: "The way to get started is to quit talking and begin doing.", author: "Walt Disney" },
+      { text: "Either you run the day or the day runs you.", author: "Jim Rohn" },
+      // ... repeat or expand up to 100 quotes
+    ];
+
+    // Fill the array up to 100 quotes if needed
+    while (quotes.length < 100) {
+      quotes.push(...quotes.slice(0, 100 - quotes.length));
+    }
+
+    let currentIndex = 0;
+
+    function showQuote(index) {
+      const quote = quotes[index];
+      document.getElementById('quote').textContent = `"${quote.text}"`;
+      document.getElementById('
